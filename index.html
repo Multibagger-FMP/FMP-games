@@ -667,6 +667,13 @@
     border-radius:20px;
     padding:10px 24px;
     box-shadow: 0 8px 24px rgba(255,180,70,0.4);
+    margin-bottom:8px;
+  }
+  .grade-sub{
+    font-family:'Fredoka', sans-serif;
+    font-size:12px;
+    font-weight:600;
+    color: var(--text-dim);
     margin-bottom:20px;
   }
 
@@ -748,6 +755,7 @@
     <div class="final-score" id="finalScore">0</div>
     <div class="final-label">🪙 pièces collectées</div>
     <div class="grade-badge" id="gradeBadge"></div>
+    <div class="grade-sub" id="gradeSub"></div>
     <div class="final-tag" id="finalTag">Le marché ne récompense pas l'intuition. Il récompense la grille.</div>
 
     <div class="score-form" id="scoreForm">
@@ -1299,25 +1307,32 @@ function endGame(){
   const finalScoreEl = document.getElementById('finalScore');
   finalScoreEl.textContent = '0';
   finalScoreEl.className = 'final-score' + (coins < 0 ? ' negative' : '');
-  const maxCoins = order.length * 10;
-  const pct = Math.max(0, coins / maxCoins);
+  // le grade mesure la précision pure : écart moyen entre estimation et note réelle
+  // (une carte passée compte comme un écart de 5 pour éviter de gonfler sa moyenne en passant)
+  let gapSum = 0;
+  answers.forEach(function(a){ gapSum += a.skip ? 5 : Math.abs(a.g - a.r); });
+  const avgGap = answers.length ? gapSum / answers.length : 5;
+  const avgGapDisplay = avgGap.toFixed(1).replace('.', ',');
 
   let grade = 'Aimant à mirages';
-  if(pct >= 0.85) grade = 'Œil de multibagger';
-  else if(pct >= 0.65) grade = 'Chasseur de pépites';
-  else if(pct >= 0.5) grade = 'Flair prometteur';
-  else if(pct >= 0.3) grade = 'Radar en rodage';
-  document.getElementById('gradeBadge').textContent = '🏅 ' + grade;
-  let stars = '🪙';
-  if(pct >= 0.85) stars = '🪙🪙🪙';
-  else if(pct >= 0.5) stars = '🪙🪙';
+  let gradeTier = 5;
+  if(avgGap <= 1.0){ grade = 'Œil de multibagger'; gradeTier = 1; }
+  else if(avgGap <= 1.8){ grade = 'Chasseur de pépites'; gradeTier = 2; }
+  else if(avgGap <= 2.6){ grade = 'Flair prometteur'; gradeTier = 3; }
+  else if(avgGap <= 3.5){ grade = 'Radar en rodage'; gradeTier = 4; }
 
+  document.getElementById('gradeBadge').textContent = '🏅 ' + grade;
+  document.getElementById('gradeSub').textContent = 'écart moyen : ' + avgGapDisplay + ' / 20';
+
+  let stars = '🪙';
+  if(gradeTier <= 2) stars = '🪙🪙🪙';
+  else if(gradeTier === 3) stars = '🪙🪙';
   document.getElementById('starRating').textContent = stars;
 
   const tag = document.getElementById('finalTag');
-  if(pct >= 0.85){
+  if(gradeTier === 1){
     tag.textContent = "Tu vois déjà ce que le marché ignore. La grille va juste te faire gagner du temps.";
-  } else if(pct >= 0.5){
+  } else if(gradeTier <= 3){
     tag.textContent = "L'instinct est là. La précision manque encore.";
   } else {
     tag.textContent = "Le marché ne récompense pas l'intuition. Il récompense la grille.";
@@ -1326,6 +1341,8 @@ function endGame(){
   track('game_complete', {
     score: coins,
     durationSec: Math.round((Date.now() - gameStartTime) / 1000),
+    avgGap: Math.round(avgGap * 100) / 100,
+    grade: grade,
     answers: answers
   });
 
