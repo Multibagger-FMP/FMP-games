@@ -6,26 +6,31 @@
 <title>Multibagger ou Mirage | Finances Penseurs Libres</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --sky-top: #7DD3FC;
-    --sky-bottom: #4FB6F0;
+    --sky-top: #0B1533;
+    --sky-mid: #14224A;
+    --sky-bottom: #2B4C7E;
     --sun: #FFD166;
     --coral: #FF6B6B;
-    --grass: #06D6A0;
-    --mirage: #EF476F;
-    --ink: #1B2A4A;
+    --grass: #3DDC97;
+    --mirage: #FF4E6A;
+    --ink: #131A33;
     --cream: #FFF8E7;
     --white: #FFFFFF;
     --purple: #A78BFA;
+    --card-bg: rgba(13, 20, 44, 0.85);
+    --card-line: rgba(255, 255, 255, 0.14);
+    --text-light: #EDF1FC;
+    --text-dim: #8B96B8;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{height:100%;}
   body{
-    background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom) 60%);
+    background: linear-gradient(180deg, var(--sky-top), var(--sky-mid) 55%, var(--sky-bottom) 100%);
     background-attachment: fixed;
-    color: var(--ink);
+    color: var(--text-light);
     font-family:'Nunito', sans-serif;
     min-height:100vh;
     display:flex;
@@ -38,7 +43,7 @@
   .float-deco{
     position:fixed;
     font-size:28px;
-    opacity:0.5;
+    opacity:0.35;
     animation: floaty 6s ease-in-out infinite;
     pointer-events:none;
     z-index:0;
@@ -65,8 +70,9 @@
     font-size:12px;
     letter-spacing:0.08em;
     text-transform:uppercase;
-    color: var(--white);
-    background: var(--ink);
+    color: var(--sun);
+    background: rgba(255,209,102,0.08);
+    border:1px solid rgba(255,209,102,0.5);
     padding:5px 14px;
     border-radius:20px;
     margin-bottom:16px;
@@ -79,14 +85,20 @@
     line-height:1.05;
     text-align:center;
     color: var(--white);
-    text-shadow: 3px 3px 0 var(--ink);
+    text-shadow: 0 0 26px rgba(255,209,102,0.35);
     margin-bottom:16px;
   }
-  h1 .accent{ color: var(--sun); text-shadow: 3px 3px 0 var(--ink); }
+  h1 .accent{ color: var(--sun); text-shadow: 0 0 26px rgba(255,209,102,0.55); }
+  .rocket-big{
+    font-size:56px;
+    margin:4px 0 16px;
+    filter: drop-shadow(0 6px 18px rgba(255,140,60,0.45));
+    animation: floaty 4s ease-in-out infinite;
+  }
 
   .sub{
-    color: var(--ink);
-    background: var(--white);
+    color: var(--text-light);
+    background: var(--card-bg);
     text-align:center;
     font-size:15px;
     font-weight:600;
@@ -95,25 +107,25 @@
     margin-bottom:32px;
     padding:14px 18px;
     border-radius:16px;
-    border:3px solid var(--ink);
+    border:1px solid var(--card-line);
   }
 
   .btn{
     font-family:'Fredoka', sans-serif;
     font-weight:600;
     font-size:16px;
-    border:3px solid var(--ink);
+    border:none;
     border-radius:50px;
     padding:14px 30px;
     cursor:pointer;
-    color: var(--ink);
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    color: #131A33;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
   }
-  .btn:active{ transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
-  .btn-sun{ background: var(--sun); }
-  .btn-white{ background: var(--white); }
-  .btn-grass{ background: var(--grass); color: var(--white); }
+  .btn:active{ transform: translateY(2px); box-shadow: 0 3px 10px rgba(0,0,0,0.35); }
+  .btn-sun{ background: linear-gradient(135deg, #FFD166, #FFB347); box-shadow: 0 6px 20px rgba(255,180,70,0.4); }
+  .btn-white{ background: rgba(255,255,255,0.1); color: var(--text-light); border:1px solid var(--card-line); }
+  .btn-grass{ background: linear-gradient(135deg, #3DDC97, #1FBF83); color: #0E2E1F; box-shadow: 0 6px 20px rgba(61,220,151,0.35); }
 
   .screen{ display:none; width:100%; flex-direction:column; align-items:center; }
   .screen.active{ display:flex; }
@@ -127,13 +139,15 @@
     margin-bottom:18px;
   }
   .hud-chip{
-    background: var(--white);
-    border:3px solid var(--ink);
-    border-radius:14px;
+    background: rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:12px;
     padding:6px 12px;
     font-family:'Fredoka', sans-serif;
     font-size:13px;
     font-weight:600;
+    color:#DCE4F5;
+    backdrop-filter: blur(4px);
     display:flex;
     align-items:center;
     gap:5px;
@@ -144,29 +158,36 @@
   /* card */
   .card{
     width:100%;
-    background: var(--cream);
-    border:4px solid var(--ink);
-    border-radius:22px;
+    background: var(--card-bg);
+    border:1px solid var(--card-line);
+    border-radius:20px;
     padding:26px 22px;
-    box-shadow: 6px 6px 0 var(--ink);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     display:flex;
     flex-direction:column;
     position:relative;
+  }
+  .mission-tag{
+    font-family:'Space Mono', monospace;
+    font-size:10px;
+    color:#7E8DB5;
+    letter-spacing:0.14em;
+    margin-bottom:10px;
   }
 
   .ticker-pill{
     display:inline-block;
     align-self:flex-start;
-    background: var(--purple);
+    background: linear-gradient(135deg, #A78BFA, #7C6AF0);
     color: var(--white);
     font-family:'Fredoka', sans-serif;
     font-weight:700;
     font-size:22px;
     line-height:1.2;
     padding:8px 16px;
-    border-radius:16px;
-    border:3px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
+    border-radius:14px;
+    border:none;
+    box-shadow: 0 4px 14px rgba(124,106,240,0.4);
     margin-bottom:16px;
   }
 
@@ -175,7 +196,7 @@
     font-size:21px;
     font-weight:600;
     line-height:1.35;
-    color: var(--ink);
+    color: var(--text-light);
     margin-bottom:20px;
   }
 
@@ -186,8 +207,8 @@
     align-items:baseline;
     justify-content:center;
     gap:4px;
-    background: var(--white);
-    border:3px solid var(--ink);
+    background: rgba(255,209,102,0.08);
+    border:1px solid rgba(255,209,102,0.35);
     border-radius:14px;
     padding:10px 0;
     margin-bottom:14px;
@@ -196,7 +217,7 @@
     font-family:'Fredoka', sans-serif;
     font-weight:700;
     font-size:38px;
-    color: var(--ink);
+    color: var(--sun);
   }
   .slider-readout .denom{
     font-family:'Fredoka', sans-serif;
@@ -211,24 +232,25 @@
     height:14px;
     border-radius:10px;
     background: linear-gradient(90deg, var(--mirage), var(--sun), var(--grass));
-    border:3px solid var(--ink);
+    border:1px solid rgba(255,255,255,0.25);
     margin-bottom:8px;
   }
   input[type=range]::-webkit-slider-thumb{
     -webkit-appearance:none;
-    width:34px; height:34px;
+    width:32px; height:32px;
     border-radius:50%;
     background: var(--white);
-    border:4px solid var(--ink);
+    border:none;
     cursor:pointer;
-    box-shadow: 2px 2px 0 var(--ink);
+    box-shadow: 0 0 12px rgba(255,255,255,0.7);
   }
   input[type=range]::-moz-range-thumb{
-    width:34px; height:34px;
+    width:32px; height:32px;
     border-radius:50%;
     background: var(--white);
-    border:4px solid var(--ink);
+    border:none;
     cursor:pointer;
+    box-shadow: 0 0 12px rgba(255,255,255,0.7);
   }
 
   .slider-labels{
@@ -237,7 +259,7 @@
     font-family:'Fredoka', sans-serif;
     font-size:11px;
     font-weight:600;
-    color: var(--ink);
+    color: var(--text-dim);
     margin-bottom:18px;
   }
 
@@ -276,9 +298,9 @@
     height:200px;
     margin:6px 0 14px;
     overflow:hidden;
-    background: linear-gradient(180deg, #0B1E3D, #2B4C7E);
+    background: radial-gradient(circle at 70% 20%, #24356B 0%, #0A1230 70%);
     border-radius:14px;
-    border:3px solid var(--ink);
+    border:1px solid var(--card-line);
   }
   .scene-target{
     position:absolute;
@@ -364,14 +386,14 @@
     font-size:52px;
     line-height:1;
   }
-  .diff-big.perfect{ color: var(--grass); }
-  .diff-big.good{ color: var(--sun); text-shadow: 1px 1px 0 var(--ink); }
-  .diff-big.miss{ color: var(--mirage); }
+  .diff-big.perfect{ color: var(--grass); text-shadow: 0 0 26px rgba(61,220,151,0.55); }
+  .diff-big.good{ color: var(--sun); text-shadow: 0 0 20px rgba(255,209,102,0.4); }
+  .diff-big.miss{ color: var(--mirage); text-shadow: 0 0 20px rgba(255,78,106,0.45); }
   .diff-real{
     font-family:'Fredoka', sans-serif;
     font-weight:600;
     font-size:12px;
-    color: #7A8299;
+    color: var(--text-dim);
     margin-top:4px;
   }
 
@@ -382,21 +404,22 @@
     font-size:15px;
     padding:8px 18px;
     border-radius:20px;
-    border:3px solid var(--ink);
+    border:none;
+    color: var(--text-dim);
     margin-bottom:14px;
   }
-  .tier-perfect{ background: var(--grass); color: var(--white); }
-  .tier-good{ background: var(--sun); color: var(--ink); }
-  .tier-miss{ background: var(--mirage); color: var(--white); }
+  .tier-perfect{ background: var(--grass); color: #0E2E1F; box-shadow: 0 0 22px rgba(61,220,151,0.5); }
+  .tier-good{ background: var(--sun); color: #131A33; box-shadow: 0 0 18px rgba(255,209,102,0.4); }
+  .tier-miss{ background: var(--mirage); color: var(--white); box-shadow: 0 0 18px rgba(255,78,106,0.45); }
 
   .speech-bubble{
-    background: var(--white);
-    border:3px solid var(--ink);
+    background: rgba(255,255,255,0.08);
+    border:1px solid var(--card-line);
     border-radius:14px;
     padding:14px 16px;
     font-size:14px;
     font-weight:700;
-    color: var(--ink);
+    color: var(--text-light);
     position:relative;
     line-height:1.5;
   }
@@ -411,19 +434,19 @@
     font-size:56px;
     font-weight:700;
     color: var(--white);
-    text-shadow: 3px 3px 0 var(--ink);
+    text-shadow: 0 0 30px rgba(255,209,102,0.5);
     margin: 6px 0 2px;
   }
-  .final-score.negative{ color: var(--mirage); }
+  .final-score.negative{ color: var(--mirage); text-shadow: 0 0 30px rgba(255,78,106,0.5); }
   .final-label{
     font-family:'Fredoka', sans-serif;
     font-size:13px;
     font-weight:600;
-    color: var(--ink);
-    background:var(--white);
+    color: #DCE4F5;
+    background: rgba(255,255,255,0.08);
     padding:4px 12px;
     border-radius:12px;
-    border:2px solid var(--ink);
+    border:1px solid var(--card-line);
     margin-bottom:24px;
   }
   .final-tag{
@@ -431,9 +454,9 @@
     font-size:17px;
     font-weight:600;
     text-align:center;
-    color: var(--ink);
-    background: var(--white);
-    border:3px solid var(--ink);
+    color: var(--text-light);
+    background: var(--card-bg);
+    border:1px solid var(--card-line);
     border-radius:16px;
     padding:14px 18px;
     max-width:380px;
@@ -442,12 +465,12 @@
   }
   .cta-card{
     width:100%;
-    border:4px solid var(--ink);
+    border:none;
     border-radius:20px;
     padding:22px;
     text-align:center;
-    background: var(--sun);
-    box-shadow: 6px 6px 0 var(--ink);
+    background: linear-gradient(135deg, var(--sun), #FFB347);
+    box-shadow: 0 10px 30px rgba(255,180,70,0.3);
   }
   .cta-card p{
     color: var(--ink);
@@ -470,8 +493,8 @@
 
   .score-form{
     width:100%;
-    background: var(--white);
-    border:3px solid var(--ink);
+    background: var(--card-bg);
+    border:1px solid var(--card-line);
     border-radius:16px;
     padding:16px;
     margin-bottom:16px;
@@ -480,7 +503,7 @@
     font-family:'Fredoka', sans-serif;
     font-weight:600;
     font-size:14px;
-    color: var(--ink);
+    color: var(--text-light);
     margin-bottom:10px;
     text-align:center;
   }
@@ -490,19 +513,19 @@
     font-weight:700;
     font-size:14px;
     padding:11px 14px;
-    border:3px solid var(--ink);
+    border:1px solid rgba(255,255,255,0.22);
     border-radius:12px;
     margin-bottom:10px;
-    background: var(--cream);
-    color: var(--ink);
+    background: rgba(255,255,255,0.08);
+    color: var(--text-light);
   }
-  .game-input::placeholder{ color:#9AA3B2; font-weight:600; }
+  .game-input::placeholder{ color:#7E8DB5; font-weight:600; }
   .game-input:focus{ outline:none; border-color: var(--purple); }
 
   .leaderboard-wrap{
     width:100%;
-    background: var(--white);
-    border:3px solid var(--ink);
+    background: var(--card-bg);
+    border:1px solid var(--card-line);
     border-radius:16px;
     padding:16px;
     margin-bottom:16px;
@@ -512,6 +535,7 @@
     font-weight:700;
     font-size:16px;
     text-align:center;
+    color: var(--text-light);
     margin-bottom:12px;
   }
   .lb-row{
@@ -520,18 +544,18 @@
     gap:10px;
     padding:8px 10px;
     border-radius:10px;
-    background: var(--cream);
-    border:2px solid var(--ink);
+    background: rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
     margin-bottom:6px;
     font-family:'Fredoka', sans-serif;
     font-weight:600;
     font-size:13px;
   }
-  .lb-rank{ color: var(--purple); width:28px; }
-  .lb-pseudo{ flex:1; color: var(--ink); }
+  .lb-rank{ color: #B9A8FF; width:28px; }
+  .lb-pseudo{ flex:1; color: var(--text-light); }
   .lb-score{ color: var(--grass); font-weight:700; }
   .lb-score-negative{ color: var(--mirage); }
-  .lb-row-me{ background: var(--sun); border-width:3px; }
+  .lb-row-me{ background: rgba(255,209,102,0.15); border-color: rgba(255,209,102,0.5); }
   .lb-loading{
     text-align:center;
     font-family:'Fredoka', sans-serif;
@@ -574,7 +598,7 @@
   /* ciel qui monte vers l'espace au fil des cartes */
   #skyNight{
     position:fixed; inset:0;
-    background: linear-gradient(180deg, #070B1E 0%, #14224A 55%, #2B4C7E 100%);
+    background: linear-gradient(180deg, #03040D 0%, #0B1533 70%);
     opacity:0;
     transition: opacity 1.4s ease;
     pointer-events:none;
@@ -599,20 +623,21 @@
     position:fixed;
     top:12px; right:12px;
     z-index:30;
-    background: var(--white);
-    border:3px solid var(--ink);
+    background: rgba(13,20,44,0.7);
+    border:1px solid var(--card-line);
     border-radius:50%;
     width:44px; height:44px;
     font-size:19px;
     cursor:pointer;
-    box-shadow: 3px 3px 0 var(--ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
   }
-  .mute-btn:active{ transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+  .mute-btn:active{ transform: translateY(2px); }
 
   /* série (combo) */
-  #streakChip{ color:#9AA3B2; transition: background 0.3s ease, color 0.3s ease; }
-  #streakChip.warm{ color: var(--ink); background:#FFE9C7; }
-  #streakChip.blaze{ background: linear-gradient(135deg, #FFB347, #FF6B6B); color: var(--white); }
+  #streakChip{ color: var(--text-dim); transition: background 0.3s ease, color 0.3s ease; }
+  #streakChip.warm{ color: var(--sun); background: rgba(255,209,102,0.15); border-color: rgba(255,209,102,0.4); }
+  #streakChip.blaze{ background: linear-gradient(135deg, #FF8C42, #FF4E6A); color: var(--white); border-color: transparent; }
   .pump{ animation: pumpAnim 0.32s ease; }
   @keyframes pumpAnim{ 50%{ transform: scale(1.22); } }
   .chip-shake{ animation: chipShake 0.45s ease; }
@@ -636,17 +661,17 @@
     font-family:'Fredoka', sans-serif;
     font-weight:700;
     font-size:20px;
-    color: var(--ink);
+    color: #131A33;
     background: linear-gradient(135deg, var(--sun), #FFB347);
-    border:3px solid var(--ink);
+    border:none;
     border-radius:20px;
     padding:10px 24px;
-    box-shadow: 4px 4px 0 var(--ink);
+    box-shadow: 0 8px 24px rgba(255,180,70,0.4);
     margin-bottom:20px;
   }
 
-  .btn:hover{ transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink); }
-  .btn:active{ transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn:hover{ transform: translateY(-1px); filter: brightness(1.06); }
+  .btn:active{ transform: translateY(2px); filter: brightness(0.97); }
 </style>
 </head>
 <body>
@@ -655,8 +680,9 @@
 <div id="starField"></div>
 <button class="mute-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
 
+<span class="float-deco" style="top:5%; right:6%; font-size:46px; opacity:0.9; filter:drop-shadow(0 0 16px rgba(255,255,255,0.5)); animation-duration:8s;">🌕</span>
 <span class="float-deco" style="top:8%; left:6%;">🪙</span>
-<span class="float-deco" style="top:20%; right:8%; animation-delay:1s;">🪙</span>
+<span class="float-deco" style="top:26%; right:10%; animation-delay:1s;">🪙</span>
 <span class="float-deco" style="bottom:15%; left:10%; animation-delay:2s;">💎</span>
 <span class="float-deco" style="bottom:28%; right:6%; animation-delay:0.5s;">👻</span>
 
@@ -667,7 +693,8 @@
     <div class="eyebrow">Investir en espadrilles · Finances Penseurs Libres</div>
     <h1>Multibagger<br>ou <span class="accent">Mirage</span> ?</h1>
     <p class="sub">20 valeurs. Devine leur vraie note multibagger sur 20 avant de découvrir le verdict. Plus t'es précis, plus tu ramasses de pièces 🪙</p>
-    <button class="btn btn-sun" onclick="startGame()">🚀 Commencer</button>
+    <div class="rocket-big">🚀</div>
+    <button class="btn btn-sun" onclick="startGame()">Lancer la mission</button>
   </div>
 
   <!-- GAME -->
@@ -679,6 +706,7 @@
     </div>
 
     <div class="card" id="cardFront">
+      <div class="mission-tag" id="missionTag">MISSION 01 / 20</div>
       <div class="ticker-pill" id="cardTicker">CELH</div>
       <div class="teaser" id="cardTeaser">Une boisson énergétique qui vise Coca-Cola.</div>
 
@@ -881,8 +909,8 @@ function initStarField(){
 }
 
 function setSkyProgress(p){
-  document.getElementById('skyNight').style.opacity = p;
-  document.getElementById('starField').style.opacity = Math.max(0, p*1.3 - 0.3);
+  document.getElementById('skyNight').style.opacity = p * 0.85;
+  document.getElementById('starField').style.opacity = 0.45 + p * 0.55;
 }
 
 // ===== série (combo) =====
@@ -946,6 +974,7 @@ function skipCard(){
 
 function loadCard(){
   const c = order[idx];
+  document.getElementById('missionTag').textContent = 'MISSION ' + String(idx + 1).padStart(2, '0') + ' / ' + order.length;
   document.getElementById('cardTicker').textContent = c.ticker;
   document.getElementById('cardTeaser').textContent = c.teaser;
   document.getElementById('scoreSlider').value = 10;
@@ -1424,6 +1453,7 @@ async function loadLeaderboard(pseudo, score, isReplay){
 }
 
 initStarField();
+setSkyProgress(0);
 document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
 
 document.addEventListener('keydown', function(e){
