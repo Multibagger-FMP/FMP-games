@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multibagger ou Mirage | Finances Master Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top: #7DD3FC;
+    --sky-bottom: #4FB6F0;
+    --sun: #FFD166;
+    --coral: #FF6B6B;
+    --grass: #06D6A0;
+    --mirage: #EF476F;
+    --ink: #1B2A4A;
+    --cream: #FFF8E7;
+    --white: #FFFFFF;
+    --purple: #A78BFA;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom) 60%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family:'Nunito', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* floating decoration */
+  .float-deco{
+    position:fixed;
+    font-size:28px;
+    opacity:0.5;
+    animation: floaty 6s ease-in-out infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) rotate(-4deg); }
+    50%{ transform: translateY(-18px) rotate(4deg); }
+  }
+
+  .wrap{
+    width:100%;
+    max-width:480px;
+    padding:28px 18px 60px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+
+  .eyebrow{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color: var(--white);
+    background: var(--ink);
+    padding:5px 14px;
+    border-radius:20px;
+    margin-bottom:16px;
+  }
+
+  h1{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:clamp(32px, 8vw, 46px);
+    line-height:1.05;
+    text-align:center;
+    color: var(--white);
+    text-shadow: 3px 3px 0 var(--ink);
+    margin-bottom:16px;
+  }
+  h1 .accent{ color: var(--sun); text-shadow: 3px 3px 0 var(--ink); }
+
+  .sub{
+    color: var(--ink);
+    background: var(--white);
+    text-align:center;
+    font-size:15px;
+    font-weight:600;
+    max-width:380px;
+    line-height:1.5;
+    margin-bottom:32px;
+    padding:14px 18px;
+    border-radius:16px;
+    border:3px solid var(--ink);
+  }
+
+  .btn{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:16px;
+    border:3px solid var(--ink);
+    border-radius:50px;
+    padding:14px 30px;
+    cursor:pointer;
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .btn:active{ transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn-sun{ background: var(--sun); }
+  .btn-white{ background: var(--white); }
+  .btn-grass{ background: var(--grass); color: var(--white); }
+
+  .screen{ display:none; width:100%; flex-direction:column; align-items:center; }
+  .screen.active{ display:flex; }
+
+  /* HUD */
+  .hud{
+    display:flex;
+    justify-content:space-between;
+    width:100%;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .hud-chip{
+    background: var(--white);
+    border:3px solid var(--ink);
+    border-radius:14px;
+    padding:6px 12px;
+    font-family:'Fredoka', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    flex:1;
+    justify-content:center;
+  }
+
+  /* card */
+  .card{
+    width:100%;
+    background: var(--cream);
+    border:4px solid var(--ink);
+    border-radius:22px;
+    padding:26px 22px;
+    box-shadow: 6px 6px 0 var(--ink);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
+
+  .ticker-pill{
+    display:inline-block;
+    align-self:flex-start;
+    background: var(--purple);
+    color: var(--white);
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    line-height:1.2;
+    padding:8px 16px;
+    border-radius:16px;
+    border:3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    margin-bottom:16px;
+  }
+
+  .teaser{
+    font-family:'Fredoka', sans-serif;
+    font-size:21px;
+    font-weight:600;
+    line-height:1.35;
+    color: var(--ink);
+    margin-bottom:20px;
+  }
+
+  /* slider */
+  .slider-block{ width:100%; }
+  .slider-readout{
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    gap:4px;
+    background: var(--white);
+    border:3px solid var(--ink);
+    border-radius:14px;
+    padding:10px 0;
+    margin-bottom:14px;
+  }
+  .slider-readout .num{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:38px;
+    color: var(--ink);
+  }
+  .slider-readout .denom{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:18px;
+    color: #9AA3B2;
+  }
+
+  input[type=range]{
+    -webkit-appearance:none;
+    width:100%;
+    height:14px;
+    border-radius:10px;
+    background: linear-gradient(90deg, var(--mirage), var(--sun), var(--grass));
+    border:3px solid var(--ink);
+    margin-bottom:8px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:34px; height:34px;
+    border-radius:50%;
+    background: var(--white);
+    border:4px solid var(--ink);
+    cursor:pointer;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:34px; height:34px;
+    border-radius:50%;
+    background: var(--white);
+    border:4px solid var(--ink);
+    cursor:pointer;
+  }
+
+  .slider-labels{
+    display:flex;
+    justify-content:space-between;
+    font-family:'Fredoka', sans-serif;
+    font-size:11px;
+    font-weight:600;
+    color: var(--ink);
+    margin-bottom:18px;
+  }
+
+  /* reveal */
+  .verdict-row{
+    display:flex;
+    justify-content:space-around;
+    gap:10px;
+    margin:14px 0 16px;
+  }
+  .verdict-box{
+    flex:1;
+    text-align:center;
+    background: var(--white);
+    border:3px solid var(--ink);
+    border-radius:14px;
+    padding:12px 6px;
+  }
+  .verdict-box .label{
+    font-family:'Fredoka', sans-serif;
+    font-size:11px;
+    font-weight:600;
+    color:#7A8299;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .verdict-box .value{
+    font-family:'Fredoka', sans-serif;
+    font-size:28px;
+    font-weight:700;
+    color: var(--ink);
+  }
+
+  .rocket-scene{
+    position:relative;
+    height:200px;
+    margin:6px 0 14px;
+    overflow:hidden;
+    background: linear-gradient(180deg, #0B1E3D, #2B4C7E);
+    border-radius:14px;
+    border:3px solid var(--ink);
+  }
+  .scene-target{
+    position:absolute;
+    top:8px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:28px;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.5));
+    transition: transform 0.4s ease;
+  }
+  .scene-actor{
+    position:absolute;
+    bottom:12px;
+    left:48%;
+    font-size:36px;
+    transition: left 1.3s ease, transform 1.3s cubic-bezier(.3,.6,.4,1), opacity 0.4s ease;
+  }
+  .scene-astro{
+    position:absolute;
+    bottom:12px;
+    left:8%;
+    font-size:24px;
+    transition: left 0.9s ease, opacity 0.4s ease, transform 0.3s ease;
+  }
+  .scene-particle{
+    position:absolute;
+    font-size:20px;
+    animation: particleBurst 0.9s ease-out forwards;
+    pointer-events:none;
+  }
+  @keyframes particleBurst{
+    0%{ transform: translate(0,0) scale(0.6); opacity:1; }
+    100%{ transform: translate(var(--px), var(--py)) scale(1.1); opacity:0; }
+  }
+  .scene-star{
+    position:absolute;
+    width:2px; height:2px;
+    background:#fff;
+    border-radius:50%;
+    animation: twinkle 1.8s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{ opacity:0.15; } 50%{ opacity:1; } }
+  .scene-flame{
+    position:absolute;
+    font-size:15px;
+    transform:translate(-50%,-50%);
+    animation: flameFade 0.5s ease-out forwards;
+    pointer-events:none;
+  }
+  @keyframes flameFade{
+    0%{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+    100%{ opacity:0; transform:translate(-50%,-50%) scale(0.4) translateY(14px); }
+  }
+  .scene-shockwave{
+    position:absolute;
+    width:10px; height:10px;
+    border:3px solid #FFD166;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    animation: shockwave 0.6s ease-out forwards;
+    pointer-events:none;
+  }
+  @keyframes shockwave{
+    0%{ width:10px; height:10px; opacity:1; }
+    100%{ width:150px; height:150px; opacity:0; }
+  }
+  .rocket-scene.scene-shake{ animation: sceneShake 0.4s ease; }
+  @keyframes sceneShake{
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-6px); }
+    40%{ transform:translateX(6px); }
+    60%{ transform:translateX(-4px); }
+    80%{ transform:translateX(4px); }
+  }
+
+  .diff-display{
+    text-align:center;
+    margin:8px 0 16px;
+  }
+  .diff-big{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:52px;
+    line-height:1;
+  }
+  .diff-big.perfect{ color: var(--grass); }
+  .diff-big.good{ color: var(--sun); text-shadow: 1px 1px 0 var(--ink); }
+  .diff-big.miss{ color: var(--mirage); }
+  .diff-real{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:12px;
+    color: #7A8299;
+    margin-top:4px;
+  }
+
+  .tier-badge{
+    align-self:center;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    padding:8px 18px;
+    border-radius:20px;
+    border:3px solid var(--ink);
+    margin-bottom:14px;
+  }
+  .tier-perfect{ background: var(--grass); color: var(--white); }
+  .tier-good{ background: var(--sun); color: var(--ink); }
+  .tier-miss{ background: var(--mirage); color: var(--white); }
+
+  .speech-bubble{
+    background: var(--white);
+    border:3px solid var(--ink);
+    border-radius:14px;
+    padding:14px 16px;
+    font-size:14px;
+    font-weight:700;
+    color: var(--ink);
+    position:relative;
+    line-height:1.5;
+  }
+
+  .next-wrap{ width:100%; margin-top:18px; }
+  .next-wrap .btn{ width:100%; }
+
+  /* end */
+  .stars{ font-size:44px; letter-spacing:4px; margin-bottom:6px; }
+  .final-score{
+    font-family:'Fredoka', sans-serif;
+    font-size:56px;
+    font-weight:700;
+    color: var(--white);
+    text-shadow: 3px 3px 0 var(--ink);
+    margin: 6px 0 2px;
+  }
+  .final-score.negative{ color: var(--mirage); }
+  .final-label{
+    font-family:'Fredoka', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color: var(--ink);
+    background:var(--white);
+    padding:4px 12px;
+    border-radius:12px;
+    border:2px solid var(--ink);
+    margin-bottom:24px;
+  }
+  .final-tag{
+    font-family:'Fredoka', sans-serif;
+    font-size:17px;
+    font-weight:600;
+    text-align:center;
+    color: var(--ink);
+    background: var(--white);
+    border:3px solid var(--ink);
+    border-radius:16px;
+    padding:14px 18px;
+    max-width:380px;
+    margin-bottom:28px;
+    line-height:1.4;
+  }
+  .cta-card{
+    width:100%;
+    border:4px solid var(--ink);
+    border-radius:20px;
+    padding:22px;
+    text-align:center;
+    background: var(--sun);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .cta-card p{
+    color: var(--ink);
+    font-size:13px;
+    font-weight:700;
+    line-height:1.5;
+    margin-bottom:16px;
+  }
+  .footer-note{
+    margin-top:24px;
+    font-size:13px;
+    font-weight:700;
+    color: var(--ink);
+    background:var(--white);
+    padding:6px 14px;
+    border-radius:12px;
+    border:2px solid var(--ink);
+  }
+  .footer-note span{ color:#D6336C; cursor:pointer; text-decoration:underline; }
+
+  .score-form{
+    width:100%;
+    background: var(--white);
+    border:3px solid var(--ink);
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:16px;
+  }
+  .form-label{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    color: var(--ink);
+    margin-bottom:10px;
+    text-align:center;
+  }
+  .game-input{
+    width:100%;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    padding:11px 14px;
+    border:3px solid var(--ink);
+    border-radius:12px;
+    margin-bottom:10px;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .game-input::placeholder{ color:#9AA3B2; font-weight:600; }
+  .game-input:focus{ outline:none; border-color: var(--purple); }
+
+  .leaderboard-wrap{
+    width:100%;
+    background: var(--white);
+    border:3px solid var(--ink);
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:16px;
+  }
+  .lb-title{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    text-align:center;
+    margin-bottom:12px;
+  }
+  .lb-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 10px;
+    border-radius:10px;
+    background: var(--cream);
+    border:2px solid var(--ink);
+    margin-bottom:6px;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:13px;
+  }
+  .lb-rank{ color: var(--purple); width:28px; }
+  .lb-pseudo{ flex:1; color: var(--ink); }
+  .lb-score{ color: var(--grass); font-weight:700; }
+  .lb-score-negative{ color: var(--mirage); }
+  .lb-row-me{ background: var(--sun); border-width:3px; }
+  .lb-loading{
+    text-align:center;
+    font-family:'Fredoka', sans-serif;
+    font-size:13px;
+    color:#7A8299;
+    padding:10px;
+  }
+
+  .confetti{
+    position:fixed;
+    top:-10%;
+    font-size:20px;
+    animation: fall 1.4s ease-in forwards;
+    z-index:5;
+    pointer-events:none;
+  }
+  @keyframes fall{
+    0%{ transform: translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform: translateY(110vh) rotate(360deg); opacity:0.2; }
+  }
+
+  .points-popup{
+    position:fixed;
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:22px;
+    z-index:10;
+    pointer-events:none;
+    animation: popupFloat 1.1s ease-out forwards;
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+  .points-popup.gain{ color: var(--grass); }
+  .points-popup.zero{ color: var(--mirage); }
+  @keyframes popupFloat{
+    0%{ transform: translateY(0) scale(0.8); opacity:0; }
+    20%{ transform: translateY(-6px) scale(1.15); opacity:1; }
+    100%{ transform: translateY(-46px) scale(1); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<span class="float-deco" style="top:8%; left:6%;">🪙</span>
+<span class="float-deco" style="top:20%; right:8%; animation-delay:1s;">🪙</span>
+<span class="float-deco" style="bottom:15%; left:10%; animation-delay:2s;">💎</span>
+<span class="float-deco" style="bottom:28%; right:6%; animation-delay:0.5s;">👻</span>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div class="screen active" id="intro">
+    <div class="eyebrow">Investir en espadrilles · Finances Master Pro</div>
+    <h1>Multibagger<br>ou <span class="accent">Mirage</span> ?</h1>
+    <p class="sub">20 valeurs. Devine leur vraie note multibagger sur 20 avant de découvrir le verdict. Plus t'es précis, plus tu ramasses de pièces 🪙</p>
+    <button class="btn btn-sun" onclick="startGame()">🚀 Commencer</button>
+  </div>
+
+  <!-- GAME -->
+  <div class="screen" id="game">
+    <div class="hud">
+      <div class="hud-chip">🎴 <span id="cardIndex">1</span>/20</div>
+      <div class="hud-chip">🪙 <span id="coinCount">0</span></div>
+    </div>
+
+    <div class="card" id="cardFront">
+      <div class="ticker-pill" id="cardTicker">CELH</div>
+      <div class="teaser" id="cardTeaser">Une boisson énergétique qui vise Coca-Cola.</div>
+
+      <div class="slider-block">
+        <div class="slider-readout"><span class="num" id="sliderVal">10</span><span class="denom">/20</span></div>
+        <input type="range" min="0" max="20" value="10" id="scoreSlider" oninput="updateSliderVal()">
+        <div class="slider-labels"><span>👻 Mirage totale</span><span>💎 Pépite parfaite</span></div>
+      </div>
+    </div>
+    <div class="next-wrap" id="submitWrap">
+      <button class="btn btn-grass" onclick="submitGuess()" style="width:100%;">✅ Valider mon estimation</button>
+      <button class="btn btn-white" onclick="skipCard()" style="width:100%; margin-top:10px;">⏭️ Je passe</button>
+    </div>
+
+    <!-- reveal -->
+    <div class="card" id="cardReveal" style="display:none;">
+      <div class="ticker-pill" id="revealTicker">CELH</div>
+      <div class="tier-badge" id="tierBadge">🎯 Précision parfaite</div>
+      <div class="rocket-scene" id="rocketScene">
+        <span class="scene-target" id="sceneTarget">🌕</span>
+        <span class="scene-actor" id="sceneActor">🚀</span>
+        <span class="scene-astro" id="sceneAstro">🧑‍🚀</span>
+      </div>
+      <div class="diff-display">
+        <div class="diff-big" id="diffBig">+3</div>
+        <div class="diff-real" id="diffReal">note réelle : 16/20</div>
+      </div>
+      <div class="speech-bubble" id="explainText">Le marché sous-estime la marque. Position validée.</div>
+    </div>
+    <div class="next-wrap" id="nextWrap" style="display:none;">
+      <button class="btn btn-white" onclick="nextCard()" style="width:100%;">Carte suivante →</button>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div class="screen" id="end">
+    <div class="eyebrow">Résultat final</div>
+    <div class="stars" id="starRating">🪙🪙🪙</div>
+    <div class="final-score" id="finalScore">0</div>
+    <div class="final-label">🪙 pièces collectées</div>
+    <div class="final-tag" id="finalTag">Le marché ne récompense pas l'intuition. Il récompense la grille.</div>
+
+    <div class="score-form" id="scoreForm">
+      <p class="form-label">Entre ton pseudo pour apparaître au classement 👇</p>
+      <input type="text" id="pseudoInput" class="game-input" placeholder="Ton pseudo" maxlength="30">
+      <input type="email" id="emailInput" class="game-input" placeholder="Ton email" maxlength="100">
+      <button class="btn btn-grass" style="width:100%;" onclick="submitScore()">Voir mon score dans le classement</button>
+    </div>
+
+    <div class="leaderboard-wrap" id="leaderboardWrap" style="display:none;">
+      <div class="lb-title">🏆 Classement</div>
+      <p id="lbNote" style="display:none; font-size:13px; opacity:0.75; margin:4px 0 10px; text-align:center;"></p>
+      <div class="lb-list" id="leaderboardList"></div>
+    </div>
+
+    <div class="cta-card">
+      <p id="ctaText">La grille complète — TAM, Moat, Espérance de gain, Market cap, Catalyseurs, Liquidité — et les fiches détaillées de chaque valeur sont réservées aux membres de Finances Master Pro.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const cards = [
+  { ticker:"XMR · Monero", teaser:"La crypto que les États veulent interdire.", score:18, display:"18", explain:"Chaque delisting réduit le flottant. Le prix suit." },
+  { ticker:"EVO · Evolution AB", teaser:"Le casino en ligne qui filme de vraies croupières, pas des algorithmes.", score:17, display:"17", explain:"Moat total sur un marché addictif et récurrent." },
+  { ticker:"LUNR · Intuitive Machines", teaser:"La première boîte privée à faire alunir un vaisseau depuis 1972.", score:17, display:"16,5", explain:"Personne d'autre n'a réussi cet alunissage. Le marché spatial la suit maintenant." },
+  { ticker:"AOF · ATOSS Software", teaser:"Un logiciel RH allemand, invisible et ultra-rentable.", score:16, display:"16", explain:"Le B2B ennuyeux fait les meilleurs rendements." },
+  { ticker:"IONQ", teaser:"L'ordinateur quantique qui promet de casser tous les codes.", score:16, display:"16", explain:"L'avance technologique est réelle. Le marché va rattraper la thèse." },
+  { ticker:"SERV · Serve Robotics", teaser:"Des robots qui livrent les repas sur les trottoirs de Los Angeles.", score:16, display:"16", explain:"Uber ne met pas de capital dans un pari sans issue. Le signal est clair." },
+  { ticker:"SPCX · SpaceX", teaser:"La fusée la plus réutilisée de l'histoire spatiale.", score:16, display:"16", explain:"Le monopole du lancement, coté en bourse." },
+  { ticker:"CELH · Celsius Holdings", teaser:"Une boisson énergétique qui vise Coca-Cola.", score:16, display:"16", explain:"Le marché sous-estime la marque. Position validée." },
+  { ticker:"CBAV · Clinica Baviera", teaser:"Une petite valeur que personne ne surveille encore.", score:15, display:"15", explain:"Le signal est là. Le marché n'a pas encore réagi." },
+  { ticker:"RCAT · Red Cat Holdings", teaser:"Des drones militaires made in USA.", score:15, display:"14,5", explain:"Bonne boîte. Pas un x100 — le TAM ne le permet pas." },
+  { ticker:"DSY · Dassault Systèmes", teaser:"Le logiciel qui fait naître les avions avant qu'ils existent.", score:14, display:"14", explain:"Excellente boîte. Déjà valorisée comme telle." },
+  { ticker:"ABVX · Abivax", teaser:"Un médicament contre la colite qui attend son feu vert réglementaire.", score:13, display:"13", explain:"Tout dépend d'un résultat clinique binaire. Trop risqué pour un multibagger." },
+  { ticker:"GAW · Games Workshop", teaser:"Des figurines en plastique vendues plus cher que de l'or au gramme.", score:12, display:"12", explain:"Marque culte, marché trop étroit pour x100." },
+  { ticker:"TMDX · TransMedics", teaser:"Une machine qui garde les organes vivants hors du corps.", score:12, display:"11,5", explain:"Moat total sur un marché de niche. Pas assez grand pour x100." },
+  { ticker:"MSTR · Strategy", teaser:"Une boîte logicielle devenue un pari à effet de levier sur Bitcoin.", score:11, display:"11", explain:"Le point d'entrée n'est pas encore là. Il approche vite." },
+  { ticker:"AAPL · Apple", teaser:"Le géant que tout le monde croit déjà connaître.", score:11, display:"11", explain:"Déjà trop gros pour multiplier. Le moat est réel, le multibagger non." },
+  { ticker:"ASML", teaser:"La seule boîte au monde qui sait graver les puces les plus avancées.", score:10, display:"10", explain:"Monopole total, mais déjà valorisé à sa juste valeur." },
+  { ticker:"TSM · TSMC", teaser:"L'usine qui fabrique les puces de la moitié du monde.", score:9, display:"9", explain:"Trop grosse, trop connue. Le potentiel x100 a déjà été capturé." },
+  { ticker:"TAO · Bittensor", teaser:"Le token IA que tout Crypto Twitter s'arrache.", score:7, display:"7", explain:"Un protocole solide ne sauve pas un token mal conçu." },
+  { ticker:"RENDER", teaser:"Le rendu 3D décentralisé, porté par le hype Nvidia.", score:7, display:"7", explain:"La force du protocole ne profite pas aux détenteurs du token." },
+];
+
+let order = [];
+let idx = 0;
+let coins = 0;
+let streak = 0;
+let currentAttempt = 1;
+let gameStartTime = 0;
+let answers = [];
+
+// identité anonyme du joueur, stockée dans son navigateur
+function getPlayerId(){
+  let id = localStorage.getItem('fmp_player_id');
+  if(!id){
+    id = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    localStorage.setItem('fmp_player_id', id);
+  }
+  return id;
+}
+
+// télémétrie : envoi silencieux vers le Sheet, n'impacte jamais le jeu
+function track(eventName, data){
+  fetch(LEADERBOARD_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ type: 'event', event: eventName, playerId: getPlayerId(), attempt: currentAttempt, data: data || {} })
+  }).catch(()=>{});
+}
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startGame(){
+  order = shuffle(cards);
+  idx = 0; coins = 0; streak = 0;
+  currentAttempt = (parseInt(localStorage.getItem('fmp_attempts') || '0', 10)) + 1;
+  localStorage.setItem('fmp_attempts', String(currentAttempt));
+  gameStartTime = Date.now();
+  answers = [];
+  track('game_start');
+  updateHUD();
+  loadCard();
+  showScreen('game');
+}
+
+function updateHUD(){
+  document.getElementById('cardIndex').textContent = idx+1;
+  document.getElementById('coinCount').textContent = coins;
+}
+
+function skipCard(){
+  answers.push({ t: order[idx].ticker, skip: 1 });
+  idx++;
+  if(idx >= order.length){
+    endGame();
+  } else {
+    loadCard();
+  }
+}
+
+function loadCard(){
+  const c = order[idx];
+  document.getElementById('cardTicker').textContent = c.ticker;
+  document.getElementById('cardTeaser').textContent = c.teaser;
+  document.getElementById('scoreSlider').value = 10;
+  document.getElementById('sliderVal').textContent = 10;
+  document.getElementById('cardFront').style.display = 'flex';
+  document.getElementById('cardReveal').style.display = 'none';
+  document.getElementById('nextWrap').style.display = 'none';
+  document.getElementById('submitWrap').style.display = 'block';
+  updateHUD();
+}
+
+function updateSliderVal(){
+  document.getElementById('sliderVal').textContent = document.getElementById('scoreSlider').value;
+}
+
+function spawnConfetti(emoji, count){
+  for(let i=0;i<count;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.textContent = emoji;
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.animationDelay = (Math.random()*0.4)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 1800);
+  }
+}
+
+function spawnPointsPopup(coinsGained){
+  const chip = document.querySelectorAll('.hud-chip')[1];
+  const rect = chip.getBoundingClientRect();
+  const el = document.createElement('div');
+  el.className = 'points-popup ' + (coinsGained > 0 ? 'gain' : 'zero');
+  el.textContent = (coinsGained > 0 ? '+' : '') + coinsGained + ' 🪙';
+  el.style.left = (rect.left + rect.width/2 - 20) + 'px';
+  el.style.top = (rect.top - 6) + 'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 1200);
+}
+
+function ensureStars(scene){
+  if(scene.dataset.starred) return;
+  scene.dataset.starred = '1';
+  for(let i=0;i<14;i++){
+    const s = document.createElement('span');
+    s.className = 'scene-star';
+    s.style.left = Math.random()*94 + '%';
+    s.style.top = Math.random()*70 + '%';
+    s.style.animationDelay = (Math.random()*1.8) + 's';
+    scene.appendChild(s);
+  }
+}
+
+function spawnTrail(scene, actorEl, duration){
+  const steps = 8;
+  for(let i=1; i<=steps; i++){
+    const delay = (duration/steps) * i * 0.85;
+    setTimeout(()=>{
+      const sceneRect = scene.getBoundingClientRect();
+      const aRect = actorEl.getBoundingClientRect();
+      const leftPct = ((aRect.left + aRect.width/2 - sceneRect.left) / sceneRect.width) * 100;
+      const topPx = (aRect.top + aRect.height*0.75 - sceneRect.top);
+      const f = document.createElement('span');
+      f.className = 'scene-flame';
+      f.textContent = Math.random() > 0.5 ? '🔥' : '💨';
+      f.style.left = leftPct + '%';
+      f.style.top = topPx + 'px';
+      scene.appendChild(f);
+      setTimeout(()=>f.remove(), 550);
+    }, delay);
+  }
+}
+
+function spawnShockwave(scene, xPct, yPct){
+  const w = document.createElement('div');
+  w.className = 'scene-shockwave';
+  w.style.left = xPct + '%';
+  w.style.top = yPct + '%';
+  scene.appendChild(w);
+  setTimeout(()=>w.remove(), 650);
+  scene.classList.add('scene-shake');
+  setTimeout(()=>scene.classList.remove('scene-shake'), 450);
+}
+
+function spawnSceneParticles(container, emoji, count, xPct, yPct){
+  for(let i=0;i<count;i++){
+    const p = document.createElement('span');
+    p.className = 'scene-particle';
+    p.textContent = emoji;
+    p.style.left = xPct + '%';
+    p.style.top = yPct + '%';
+    const angle = Math.random()*Math.PI*2;
+    const dist = 26 + Math.random()*30;
+    p.style.setProperty('--px', Math.cos(angle)*dist + 'px');
+    p.style.setProperty('--py', Math.sin(angle)*dist + 'px');
+    container.appendChild(p);
+    setTimeout(()=>p.remove(), 1000);
+  }
+}
+
+function playScene(kind){
+  const actor = document.getElementById('sceneActor');   // fusée
+  const astro = document.getElementById('sceneAstro');   // astronaute
+  const target = document.getElementById('sceneTarget'); // lune
+  const scene = document.getElementById('rocketScene');
+
+  ensureStars(scene);
+  scene.querySelectorAll('.scene-particle, .scene-flame, .scene-shockwave').forEach(el => el.remove());
+
+  // reset instantané avant de rejouer
+  actor.style.transition = 'none';
+  astro.style.transition = 'none';
+  actor.style.left = '48%';
+  actor.style.transform = 'translate(-50%, 0) scale(1)';
+  actor.style.opacity = '1';
+  actor.textContent = '🚀';
+  astro.style.left = '8%';
+  astro.style.transform = 'translateY(0)';
+  astro.style.opacity = '1';
+  astro.textContent = '🧑\u200d🚀';
+  target.style.transform = 'translateX(-50%) scale(1)';
+  target.textContent = '🌕';
+  void actor.offsetWidth;
+  actor.style.transition = 'left 1.3s ease, transform 1.3s cubic-bezier(.3,.6,.4,1), opacity 0.4s ease';
+  astro.style.transition = 'left 0.9s ease, opacity 0.4s ease, transform 0.3s ease';
+
+  const isFullTrip = (kind === 'win-multi' || kind === 'loss-multi');
+  const boards = (kind === 'win-multi' || kind === 'loss-mirage');
+  const doesntMove = (kind === 'win-mirage');
+
+  // PHASE 1 — l'astronaute marche vers la fusée (0 → 900ms)
+  // s'il évite la fusée il ne bouge même pas ; s'il va la rater il s'arrête bien avant
+  const walkTarget = (kind === 'loss-multi') ? '20%' : '40%';
+  let runTimer = null;
+  if(!doesntMove){
+    let flip = 0;
+    runTimer = setInterval(()=>{
+      astro.textContent = flip % 2 === 0 ? '🏃' : '🏃\u200d♂️';
+      flip++;
+    }, 150);
+    setTimeout(()=>{ astro.style.left = walkTarget; }, 20);
+  } else {
+    astro.textContent = '🤔';
+  }
+
+  // PHASE 2 — il monte à bord, ou reste au sol (900ms)
+  setTimeout(()=>{
+    if(runTimer) clearInterval(runTimer);
+    if(boards){
+      astro.textContent = '🧍';
+      setTimeout(()=>{ astro.style.opacity = '0'; }, 180);
+    } else if(kind === 'win-mirage'){
+      astro.textContent = '🙅';
+    } else {
+      astro.textContent = '😮';
+    }
+  }, 900);
+
+  // PHASE 3 — allumage des moteurs (1050ms) puis décollage (1250ms)
+  setTimeout(()=>{
+    actor.style.transform = 'translate(-50%, 0) scale(1.08)';
+  }, 1050);
+
+  setTimeout(()=>{
+    if(isFullTrip){
+      actor.style.transform = 'translate(-50%, -160px) rotate(-3deg) scale(0.3)';
+      spawnTrail(scene, actor, 1300);
+    } else {
+      actor.style.transform = 'translate(-50%, -80px) rotate(-3deg)';
+      spawnTrail(scene, actor, 900);
+    }
+  }, 1250);
+
+  // PHASE 4 — arrivée sur la lune, ou explosion
+  if(isFullTrip){
+    setTimeout(()=>{
+      actor.style.opacity = '0';
+      target.style.transform = 'translateX(-50%) scale(1.4)';
+      spawnSceneParticles(scene, '✨', 12, 50, 12);
+    }, 2600);
+    if(kind === 'loss-multi'){
+      setTimeout(()=>{ astro.textContent = '😞'; }, 2650);
+    }
+  } else {
+    setTimeout(()=>{
+      actor.style.opacity = '0';
+      spawnSceneParticles(scene, '🎆', 12, 50, 42);
+      spawnShockwave(scene, 50, 42);
+    }, 2200);
+    if(kind === 'win-mirage'){
+      setTimeout(()=>{ astro.textContent = '😌'; }, 2350);
+    }
+  }
+}
+
+function submitGuess(){
+  const c = order[idx];
+  const guess = parseInt(document.getElementById('scoreSlider').value);
+  const diff = Math.abs(guess - c.score);
+
+  let tierClass, tierText, coinsGained;
+  if(diff === 0){
+    coinsGained = 10;
+    tierClass='tier-perfect'; tierText='🎯 Précision chirurgicale';
+    streak++;
+    spawnConfetti('🪙', 14);
+  } else if(diff === 1){
+    coinsGained = 5;
+    tierClass='tier-good'; tierText='👍 Dans la bonne zone';
+    streak++;
+  } else if(diff === 2){
+    coinsGained = 2;
+    tierClass='tier-good'; tierText='🙂 Pas mal';
+    streak++;
+  } else {
+    coinsGained = -diff;
+    tierClass='tier-miss'; tierText='😅 Loin du compte';
+    streak=0;
+  }
+
+  const sameCategory = (guess >= 11) === (c.score >= 11);
+  if(sameCategory && coinsGained < 1){
+    coinsGained = 1;
+    tierText = '🧭 Bonne catégorie';
+    tierClass = 'tier-good';
+  }
+
+  coins = coins + coinsGained;
+  answers.push({ t: c.ticker, g: guess, r: c.score, pts: coinsGained });
+  spawnPointsPopup(coinsGained);
+
+  document.getElementById('cardFront').style.display = 'none';
+  document.getElementById('submitWrap').style.display = 'none';
+
+  document.getElementById('revealTicker').textContent = c.ticker;
+  const badge = document.getElementById('tierBadge');
+  badge.textContent = tierText + ' · écart ' + (diff === 0 ? '0' : ('-' + diff));
+  badge.className = 'tier-badge ' + tierClass;
+
+  const deltaEl = document.getElementById('diffBig');
+  deltaEl.textContent = (coinsGained >= 0 ? '+' : '') + coinsGained + ' 🪙';
+  deltaEl.className = 'diff-big ' + (coinsGained > 0 ? 'perfect' : coinsGained === 0 ? 'good' : 'miss');
+  document.getElementById('diffReal').textContent = 'note réelle : ' + c.display + '/20';
+
+  document.getElementById('explainText').textContent = c.explain;
+
+  document.getElementById('cardReveal').style.display = 'flex';
+  document.getElementById('nextWrap').style.display = 'block';
+
+  const isMulti = c.score >= 11;
+  const isWin = coinsGained > 0;
+  const kind = isMulti ? (isWin ? 'win-multi' : 'loss-multi') : (isWin ? 'win-mirage' : 'loss-mirage');
+  setTimeout(()=>playScene(kind), 150);
+
+  // animate real score count-up
+  const realEl = document.getElementById('diffReal');
+  let current = 0;
+  const target = c.score;
+  const stepTime = target > 0 ? Math.max(20, 400 / target) : 20;
+  realEl.textContent = 'note réelle : 0/20';
+  const timer = setInterval(()=>{
+    current++;
+    realEl.textContent = 'note réelle : ' + current + '/20';
+    if(current >= target){ clearInterval(timer); }
+  }, stepTime);
+
+  updateHUD();
+}
+
+function nextCard(){
+  idx++;
+  if(idx >= order.length){
+    endGame();
+  } else {
+    loadCard();
+  }
+}
+
+function endGame(){
+  const finalScoreEl = document.getElementById('finalScore');
+  finalScoreEl.textContent = coins;
+  finalScoreEl.className = 'final-score' + (coins < 0 ? ' negative' : '');
+  const maxCoins = order.length * 10;
+  const pct = Math.max(0, coins / maxCoins);
+  let stars = '🪙';
+  if(pct >= 0.85) stars = '🪙🪙🪙';
+  else if(pct >= 0.5) stars = '🪙🪙';
+
+  document.getElementById('starRating').textContent = stars;
+
+  const tag = document.getElementById('finalTag');
+  if(pct >= 0.85){
+    tag.textContent = "Tu vois déjà ce que le marché ignore. La grille va juste te faire gagner du temps.";
+  } else if(pct >= 0.5){
+    tag.textContent = "L'instinct est là. La précision manque encore.";
+  } else {
+    tag.textContent = "Le marché ne récompense pas l'intuition. Il récompense la grille.";
+  }
+
+  track('game_complete', {
+    score: coins,
+    durationSec: Math.round((Date.now() - gameStartTime) / 1000),
+    answers: answers
+  });
+
+  const savedEmail = localStorage.getItem('fmp_email');
+  if(savedEmail){
+    // rejoueur déjà inscrit : pas de formulaire, classement simulé (seul le 1er score compte)
+    document.getElementById('scoreForm').style.display = 'none';
+    document.getElementById('leaderboardWrap').style.display = 'block';
+    document.getElementById('ctaText').textContent = '✅ Tu es déjà sur la liste d\'attente Finances Master Pro avec ' + savedEmail + '.';
+    loadLeaderboard(localStorage.getItem('fmp_pseudo') || 'Toi', coins, true);
+  } else {
+    document.getElementById('pseudoInput').value = '';
+    document.getElementById('emailInput').value = '';
+    document.getElementById('scoreForm').style.display = 'block';
+    document.getElementById('leaderboardWrap').style.display = 'none';
+    document.getElementById('ctaText').textContent = 'La grille complète — TAM, Moat, Espérance de gain, Market cap, Catalyseurs, Liquidité — et les fiches détaillées de chaque valeur sont réservées aux membres de Finances Master Pro.';
+  }
+
+  showScreen('end');
+}
+
+const LEADERBOARD_URL = 'https://script.google.com/macros/s/AKfycbwQ1CQPzTD4qkJKkMFFh3Ot3uzDjQUe1RtL3oOQnCY-JxXkwMmI1-fBX64Jd6nCq_eL/exec';
+
+function submitScore(){
+  const pseudo = document.getElementById('pseudoInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+
+  if(!pseudo || !email){
+    document.getElementById('pseudoInput').style.borderColor = pseudo ? 'var(--ink)' : 'var(--mirage)';
+    document.getElementById('emailInput').style.borderColor = email ? 'var(--ink)' : 'var(--mirage)';
+    return;
+  }
+
+  // mémorise le joueur : les prochaines parties seront hors classement officiel
+  localStorage.setItem('fmp_pseudo', pseudo);
+  localStorage.setItem('fmp_email', email);
+  localStorage.setItem('fmp_first_score', String(coins));
+
+  // envoi silencieux en fond vers le Sheet (n'affecte pas l'affichage du classement)
+  fetch(LEADERBOARD_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ type: 'score', pseudo: pseudo, email: email, score: coins, playerId: getPlayerId(), attempt: currentAttempt })
+  }).catch(()=>{});
+
+  document.getElementById('scoreForm').style.display = 'none';
+  document.getElementById('leaderboardWrap').style.display = 'block';
+  loadLeaderboard(pseudo, coins, false);
+
+  document.getElementById('ctaText').textContent = '✅ Tu es inscrit(e) à la liste d\'attente Finances Master Pro avec ' + email + ' — tu seras prévenu(e) en premier.';
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+async function loadLeaderboard(pseudo, score, isReplay){
+  const list = document.getElementById('leaderboardList');
+  const note = document.getElementById('lbNote');
+  list.innerHTML = '<div class="lb-row"><span class="lb-pseudo">Chargement du classement…</span></div>';
+
+  if(isReplay){
+    const firstScore = localStorage.getItem('fmp_first_score');
+    note.style.display = 'block';
+    note.textContent = '🔒 Classement simulé — seul ton premier score' + (firstScore !== null ? ' (' + firstScore + ' 🪙)' : '') + ' compte au classement officiel.';
+  } else {
+    note.style.display = 'none';
+  }
+
+  // vrai top 10 depuis le Sheet
+  let top = [];
+  try{
+    const res = await fetch(LEADERBOARD_URL + '?action=top');
+    const data = await res.json();
+    if(data && data.ok && Array.isArray(data.top)) top = data.top;
+  }catch(err){ /* hors ligne ou backend indisponible : on affiche au moins le joueur */ }
+
+  // insère le joueur (sans doublon si son score officiel est déjà dans le top)
+  let matched = false;
+  const combined = top.map(r => {
+    if(!isReplay && !matched && r.pseudo === pseudo && Number(r.score) === score){
+      matched = true;
+      return { pseudo: r.pseudo, score: Number(r.score), isMe: true };
+    }
+    return { pseudo: r.pseudo, score: Number(r.score) };
+  });
+  if(!matched) combined.push({ pseudo: pseudo, score: score, isMe: true });
+  combined.sort((a, b) => b.score - a.score);
+
+  list.innerHTML = '';
+  combined.forEach((row, i) => {
+    const el = document.createElement('div');
+    el.className = 'lb-row' + (row.isMe ? ' lb-row-me' : '');
+    el.innerHTML = '<span class="lb-rank">#' + (i+1) + '</span><span class="lb-pseudo">' + escapeHtml(String(row.pseudo)) + (row.isMe ? (isReplay ? ' (toi · non officiel)' : ' (toi)') : '') + '</span><span class="lb-score' + (row.score < 0 ? ' lb-score-negative' : '') + '">' + row.score + ' 🪙</span>';
+    list.appendChild(el);
+  });
+}
+
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  const isTyping = (tag === 'INPUT' || tag === 'TEXTAREA');
+  if(e.key === ' ' && isTyping) return; // laisse l'espace fonctionner normalement dans les champs texte
+
+  e.preventDefault();
+
+  if(document.getElementById('intro').classList.contains('active')){
+    startGame();
+  } else if(document.getElementById('game').classList.contains('active')){
+    if(document.getElementById('submitWrap').style.display !== 'none'){
+      if(e.key === ' '){
+        skipCard();
+      } else {
+        submitGuess();
+      }
+    } else if(document.getElementById('nextWrap').style.display !== 'none'){
+      nextCard();
+    }
+  } else if(document.getElementById('end').classList.contains('active')){
+    if(document.getElementById('scoreForm').style.display !== 'none'){
+      submitScore();
+    }
+  }
+});
+</script>
+
+
+</body>
+</html>
