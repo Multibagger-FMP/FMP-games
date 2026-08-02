@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multibagger ou Mirage | Finances Master Pro</title>
+<title>Multibagger ou Mirage | Finances Penseurs Libres</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -583,7 +583,7 @@
 
   <!-- INTRO -->
   <div class="screen active" id="intro">
-    <div class="eyebrow">Investir en espadrilles · Finances Master Pro</div>
+    <div class="eyebrow">Investir en espadrilles · Finances Penseurs Libres</div>
     <h1>Multibagger<br>ou <span class="accent">Mirage</span> ?</h1>
     <p class="sub">20 valeurs. Devine leur vraie note multibagger sur 20 avant de découvrir le verdict. Plus t'es précis, plus tu ramasses de pièces 🪙</p>
     <button class="btn btn-sun" onclick="startGame()">🚀 Commencer</button>
@@ -653,7 +653,7 @@
     </div>
 
     <div class="cta-card">
-      <p id="ctaText">La grille complète — TAM, Moat, Espérance de gain, Market cap, Catalyseurs, Liquidité — et les fiches détaillées de chaque valeur sont réservées aux membres de Finances Master Pro.</p>
+      <p id="ctaText">La grille complète (TAM, Moat, Espérance de gain, Market cap, Catalyseurs, Liquidité) et les fiches détaillées de chaque valeur sont réservées aux membres de Finances Master Pro.</p>
     </div>
   </div>
 
@@ -670,7 +670,7 @@ const cards = [
   { ticker:"SPCX · SpaceX", teaser:"La fusée la plus réutilisée de l'histoire spatiale.", score:16, display:"16", explain:"Le monopole du lancement, coté en bourse." },
   { ticker:"CELH · Celsius Holdings", teaser:"Une boisson énergétique qui vise Coca-Cola.", score:16, display:"16", explain:"Le marché sous-estime la marque. Position validée." },
   { ticker:"CBAV · Clinica Baviera", teaser:"Une petite valeur que personne ne surveille encore.", score:15, display:"15", explain:"Le signal est là. Le marché n'a pas encore réagi." },
-  { ticker:"RCAT · Red Cat Holdings", teaser:"Des drones militaires made in USA.", score:15, display:"14,5", explain:"Bonne boîte. Pas un x100 — le TAM ne le permet pas." },
+  { ticker:"RCAT · Red Cat Holdings", teaser:"Des drones militaires made in USA.", score:15, display:"14,5", explain:"Bonne boîte. Pas un x100, le TAM ne le permet pas." },
   { ticker:"DSY · Dassault Systèmes", teaser:"Le logiciel qui fait naître les avions avant qu'ils existent.", score:14, display:"14", explain:"Excellente boîte. Déjà valorisée comme telle." },
   { ticker:"ABVX · Abivax", teaser:"Un médicament contre la colite qui attend son feu vert réglementaire.", score:13, display:"13", explain:"Tout dépend d'un résultat clinique binaire. Trop risqué pour un multibagger." },
   { ticker:"GAW · Games Workshop", teaser:"Des figurines en plastique vendues plus cher que de l'or au gramme.", score:12, display:"12", explain:"Marque culte, marché trop étroit pour x100." },
@@ -1064,14 +1064,14 @@ function endGame(){
     // rejoueur déjà inscrit : pas de formulaire, classement simulé (seul le 1er score compte)
     document.getElementById('scoreForm').style.display = 'none';
     document.getElementById('leaderboardWrap').style.display = 'block';
-    document.getElementById('ctaText').textContent = '✅ Tu es déjà sur la liste d\'attente Finances Master Pro avec ' + savedEmail + '.';
+    document.getElementById('ctaText').textContent = 'Tu es déjà sur la liste d\'attente Finances Master Pro avec ' + savedEmail + '.';
     loadLeaderboard(localStorage.getItem('fmp_pseudo') || 'Toi', coins, true);
   } else {
     document.getElementById('pseudoInput').value = '';
     document.getElementById('emailInput').value = '';
     document.getElementById('scoreForm').style.display = 'block';
     document.getElementById('leaderboardWrap').style.display = 'none';
-    document.getElementById('ctaText').textContent = 'La grille complète — TAM, Moat, Espérance de gain, Market cap, Catalyseurs, Liquidité — et les fiches détaillées de chaque valeur sont réservées aux membres de Finances Master Pro.';
+    document.getElementById('ctaText').textContent = 'La grille complète (TAM, Moat, Espérance de gain, Market cap, Catalyseurs, Liquidité) et les fiches détaillées de chaque valeur sont réservées aux membres de Finances Master Pro.';
   }
 
   showScreen('end');
@@ -1106,7 +1106,7 @@ function submitScore(){
   document.getElementById('leaderboardWrap').style.display = 'block';
   loadLeaderboard(pseudo, coins, false);
 
-  document.getElementById('ctaText').textContent = '✅ Tu es inscrit(e) à la liste d\'attente Finances Master Pro avec ' + email + ' — tu seras prévenu(e) en premier.';
+  document.getElementById('ctaText').textContent = 'Tu es inscrit(e) à la liste d\'attente Finances Master Pro avec ' + email + '. Tu seras prévenu(e) en premier.';
 }
 
 function escapeHtml(str){
@@ -1123,7 +1123,7 @@ async function loadLeaderboard(pseudo, score, isReplay){
   if(isReplay){
     const firstScore = localStorage.getItem('fmp_first_score');
     note.style.display = 'block';
-    note.textContent = '🔒 Classement simulé — seul ton premier score' + (firstScore !== null ? ' (' + firstScore + ' 🪙)' : '') + ' compte au classement officiel.';
+    note.textContent = 'Classement simulé : seul ton premier score' + (firstScore !== null ? ' (' + firstScore + ' 🪙)' : '') + ' compte au classement officiel.';
   } else {
     note.style.display = 'none';
   }
