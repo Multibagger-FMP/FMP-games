@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Multibagger ou Mirage | Finances Penseurs Libres</title>
+<meta name="description" content="20 valeurs, une question : multibagger ou mirage ? Devine leur note avant le verdict et décroche ton grade.">
+<meta property="og:title" content="Multibagger ou Mirage ?">
+<meta property="og:description" content="20 valeurs, une question : multibagger ou mirage ? Devine leur note avant le verdict. Quel grade vas-tu décrocher ?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://multibagger-fmp.github.io/FMP-games/">
+<meta property="og:image" content="https://multibagger-fmp.github.io/FMP-games/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -674,7 +684,39 @@
     font-size:12px;
     font-weight:600;
     color: var(--text-dim);
+    margin-bottom:16px;
+  }
+  .share-btn{
+    font-size:14px;
+    padding:11px 24px;
     margin-bottom:20px;
+  }
+  .consent{
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    font-size:11.5px;
+    font-weight:600;
+    color: var(--text-dim);
+    line-height:1.45;
+    text-align:left;
+    margin-bottom:10px;
+    cursor:pointer;
+  }
+  .consent input{
+    margin-top:2px;
+    accent-color: var(--sun);
+    flex-shrink:0;
+  }
+  .consent.err{ color: var(--mirage); }
+  .disclaimer{
+    font-size:10.5px;
+    font-weight:600;
+    color: var(--text-dim);
+    text-align:center;
+    margin-top:14px;
+    max-width:340px;
+    line-height:1.5;
   }
 
   .btn:hover{ transform: translateY(-1px); filter: brightness(1.06); }
@@ -756,12 +798,14 @@
     <div class="final-label">🪙 pièces collectées</div>
     <div class="grade-badge" id="gradeBadge"></div>
     <div class="grade-sub" id="gradeSub"></div>
+    <button class="btn btn-sun share-btn" id="shareBtn" onclick="shareScore()">📋 Partager mon score</button>
     <div class="final-tag" id="finalTag">Le marché ne récompense pas l'intuition. Il récompense la grille.</div>
 
     <div class="score-form" id="scoreForm">
       <p class="form-label">Entre ton pseudo pour apparaître au classement 👇</p>
       <input type="text" id="pseudoInput" class="game-input" placeholder="Ton pseudo" maxlength="30">
       <input type="email" id="emailInput" class="game-input" placeholder="Ton email" maxlength="100">
+      <label class="consent" id="consentLabel"><input type="checkbox" id="consentBox"> J'accepte de recevoir les emails de Finances Master Pro (désinscription en un clic)</label>
       <button class="btn btn-grass" style="width:100%;" onclick="submitScore()">Voir mon score dans le classement</button>
     </div>
 
@@ -774,6 +818,7 @@
     <div class="cta-card">
       <p id="ctaText">La grille complète (TAM, Moat, Espérance de gain, Market cap, Catalyseurs, Liquidité) et les fiches détaillées de chaque valeur sont réservées aux membres de Finances Master Pro.</p>
     </div>
+    <p class="disclaimer">Jeu pédagogique. Les notes reflètent l'opinion de l'auteur et ne constituent pas un conseil en investissement.</p>
   </div>
 
 </div>
@@ -1391,15 +1436,64 @@ function animateFinalScore(el){
 
 const LEADERBOARD_URL = 'https://script.google.com/macros/s/AKfycbxnK_jPbT1AUflnzT0Qrs716Ls0-_15FUEY4vlRjeyy2drZCc_D9dShvXerx6vfvYdwyg/exec';
 
+// partage façon Wordle : grade + écart moyen + grille d'emojis des 20 cartes
+function shareScore(){
+  const arr = answers.map(function(a){
+    if(a.skip) return '⬜';
+    const d = Math.abs(a.g - a.r);
+    if(d === 0) return '🎯';
+    if(d <= 2) return '🟢';
+    return a.pts > 0 ? '🟡' : '🔴';
+  });
+  const grade = document.getElementById('gradeBadge').textContent;
+  const gap = document.getElementById('gradeSub').textContent;
+  const text = 'Multibagger ou Mirage 🚀\n'
+    + grade + ' · ' + coins + ' 🪙 · ' + gap + '\n'
+    + arr.slice(0, 10).join('') + '\n'
+    + arr.slice(10).join('') + '\n'
+    + 'Bats mon score : https://multibagger-fmp.github.io/FMP-games/';
+
+  track('share', { grade: grade, score: coins });
+
+  if(navigator.share){
+    navigator.share({ text: text }).catch(function(){});
+  } else {
+    copyText(text);
+    const btn = document.getElementById('shareBtn');
+    btn.textContent = 'Copié ! Colle-le où tu veux';
+    setTimeout(function(){ btn.textContent = '📋 Partager mon score'; }, 2500);
+  }
+}
+
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).catch(function(){ fallbackCopy(t); });
+  } else {
+    fallbackCopy(t);
+  }
+}
+
+function fallbackCopy(t){
+  const ta = document.createElement('textarea');
+  ta.value = t;
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+}
+
 function submitScore(){
   const pseudo = document.getElementById('pseudoInput').value.trim();
   const email = document.getElementById('emailInput').value.trim();
+  const consent = document.getElementById('consentBox').checked;
 
-  if(!pseudo || !email){
-    document.getElementById('pseudoInput').style.borderColor = pseudo ? 'var(--ink)' : 'var(--mirage)';
-    document.getElementById('emailInput').style.borderColor = email ? 'var(--ink)' : 'var(--mirage)';
+  if(!pseudo || !email || !consent){
+    document.getElementById('pseudoInput').style.borderColor = pseudo ? 'rgba(255,255,255,0.22)' : 'var(--mirage)';
+    document.getElementById('emailInput').style.borderColor = email ? 'rgba(255,255,255,0.22)' : 'var(--mirage)';
+    document.getElementById('consentLabel').classList.toggle('err', !consent);
     return;
   }
+  document.getElementById('consentLabel').classList.remove('err');
 
   // mémorise le joueur : les prochaines parties seront hors classement officiel
   localStorage.setItem('fmp_pseudo', pseudo);
