@@ -20,7 +20,7 @@
 
 const cards = [
   { ticker:"XMR · Monero", teaser:"La crypto que les États veulent interdire.", score:18, display:"18", explain:"Chaque delisting réduit le flottant. Le prix suit." },
-  { ticker:"EVO · Evolution AB", teaser:"Le casino en ligne qui filme de vraies croupières, pas des algorithmes.", score:18, display:"18", explain:"Moat total sur un marché addictif et récurrent." },
+  { ticker:"EVO · Evolution AB", teaser:"Le casino en ligne qui filme de vraies croupières, pas des algorithmes.", score:15, display:"15", explain:"Moat total sur un marché addictif et récurrent." },
   { ticker:"LUNR · Intuitive Machines", teaser:"La première boîte privée à faire alunir un vaisseau depuis 1972.", score:17, display:"16,5", explain:"Personne d'autre n'a réussi cet alunissage. Le marché spatial la suit maintenant." },
   { ticker:"AOF · ATOSS Software", teaser:"Un logiciel RH allemand, invisible et ultra-rentable.", score:16, display:"16", explain:"Le B2B ennuyeux fait les meilleurs rendements." },
   { ticker:"IONQ", teaser:"L'ordinateur quantique qui promet de casser tous les codes.", score:16, display:"16", explain:"L'avance technologique est réelle. Le marché va rattraper la thèse." },
